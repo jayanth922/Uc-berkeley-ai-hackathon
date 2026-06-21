@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Center — Acme Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #2563eb;
+      --blue-dark:  #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-mid:   #dbeafe;
+      --text:       #0f172a;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --bg:         #f8fafc;
+      --white:      #ffffff;
+      --green:      #22c55e;
+      --radius:     10px;
+      --shadow:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-lg:  0 10px 40px rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.08);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── Navigation ─────────────────────────────────────────────────────────── */
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--blue);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-mark svg { width: 16px; height: 16px; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex: 1;
+    }
+
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: color .15s, background .15s;
+      border: none;
+      background: none;
+    }
+
+    .btn-ghost:hover { color: var(--text); background: var(--bg); }
+
+    .btn-primary {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--blue);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 7px;
+      transition: background .15s;
+    }
+
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    /* ── Hero ───────────────────────────────────────────────────────────────── */
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      padding: 72px 24px 80px;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.0625rem;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-bar {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 14px 20px 14px 48px;
+      border-radius: var(--radius);
+      border: none;
+      font-size: .9375rem;
+      font-family: inherit;
+      color: var(--text);
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* ── Topic cards ────────────────────────────────────────────────────────── */
+
+    .topics {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: .9375rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow .2s, border-color .2s, transform .2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(37,99,235,.12);
+      border-color: rgba(37,99,235,.3);
+      transform: translateY(-1px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .card-icon svg { width: 22px; height: 22px; color: var(--blue); }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap .15s;
+    }
+
+    .card:hover .card-link { gap: 8px; }
+
+    /* ── Popular articles ───────────────────────────────────────────────────── */
+
+    .articles {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px;
+    }
+
+    .articles-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .article-list { list-style: none; }
+
+    .article-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: color .15s;
+    }
+
+    .article-list li:last-child { border-bottom: none; }
+    .article-list li:hover span.title { color: var(--blue); }
+
+    .article-num {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-light);
+      border-radius: 5px;
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .article-text { flex: 1; }
+
+    .article-text .title {
+      font-size: .9375rem;
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+      transition: color .15s;
+      margin-bottom: 2px;
+    }
+
+    .article-text .meta {
+      font-size: .8125rem;
+      color: var(--muted);
+    }
+
+    /* ── Contact strip ──────────────────────────────────────────────────────── */
+
+    .contact {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .contact-icon svg { width: 24px; height: 24px; color: var(--blue); }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: .875rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      border-radius: 7px;
+      padding: 8px 20px;
+      transition: background .15s, color .15s;
+    }
+
+    .btn-outline:hover { background: var(--blue); color: var(--white); }
+
+    /* ── Status bar ─────────────────────────────────────────────────────────── */
+
+    .status-bar {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: .875rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-bar span { color: var(--muted); }
+    .status-bar strong { color: var(--text); }
+
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 56px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo-mark { background: rgba(255,255,255,.1); }
+
+    .footer-brand .logo { color: #f1f5f9; margin-bottom: 14px; }
+
+    .footer-brand p {
+      font-size: .875rem;
+      line-height: 1.6;
+      color: #64748b;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #f1f5f9;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li {
+      margin-bottom: 10px;
+      font-size: .875rem;
+    }
+
+    .footer-col a { color: #64748b; transition: color .15s; }
+    .footer-col a:hover { color: #f1f5f9; }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .8125rem;
+      color: #475569;
+    }
+
+    /* ── Chat launcher ───────────────────────────────────────────────────────── */
+
+    #chat-launcher {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,99,235,.45);
+      z-index: 9998;
+      transition: background .15s, transform .15s;
+      border: none;
+    }
+
+    #chat-launcher:hover { background: var(--blue-dark); transform: scale(1.06); }
+
+    #chat-launcher svg { width: 26px; height: 26px; color: white; }
+
+    #chat-launcher .unread-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      background: #ef4444;
+      border: 2px solid white;
+      border-radius: 50%;
+      display: none;
+    }
+
+    /* ── Chat window ─────────────────────────────────────────────────────────── */
+
+    #chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 376px;
+      height: 540px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      z-index: 9999;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      transform: scale(.95) translateY(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), opacity .15s ease;
+    }
+
+    #chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Header */
+    #chat-header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      padding: 18px 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #chat-header-close {
+      margin-left: auto;
+      background: rgba(255,255,255,.15);
+      border: none;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: background .15s;
+    }
+
+    #chat-header-close:hover { background: rgba(255,255,255,.25); }
+
+    .agent-avatar {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.125rem;
+      border: 2px solid rgba(255,255,255,.3);
+    }
+
+    .agent-info { flex: 1; }
+
+    .agent-name {
+      font-size: .9375rem;
+      font-weight: 600;
+      color: white;
+      line-height: 1.3;
+    }
+
+    .agent-status {
+      font-size: .75rem;
+      color: rgba(255,255,255,.75);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-online {
+      width: 7px;
+      height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Messages */
+    #chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    #chat-messages::-webkit-scrollbar { width: 3px; }
+    #chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .message-row.user { justify-content: flex-end; }
+    .message-row.bot  { justify-content: flex-start; }
+
+    .bot-avatar-sm {
+      width: 28px;
+      height: 28px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      flex-shrink: 0;
+      border: 1px solid var(--blue-mid);
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: .8875rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+    }
+
+    .bot-message {
+      background: #f1f5f9;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-message {
+      background: var(--blue);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-time {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .message-row.user .message-time { text-align: right; }
+
+    /* Typing indicator */
+    .typing-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .typing-bubble {
+      background: #f1f5f9;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: #94a3b8;
+      border-radius: 50%;
+      animation: bounce 1.2s ease infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: .2s; }
+    .typing-dot:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30%            { transform: translateY(-6px); }
+    }
+
+    /* Input */
+    #chat-footer {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    #chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 9px 16px;
+      font-size: .875rem;
+      font-family: inherit;
+      outline: none;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color .15s;
+    }
+
+    #chat-input:focus { border-color: var(--blue); background: var(--white); }
+    #chat-input::placeholder { color: #94a3b8; }
+
+    #chat-send {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s, transform .1s;
+    }
+
+    #chat-send:hover { background: var(--blue-dark); }
+    #chat-send:active { transform: scale(.93); }
+    #chat-send svg { width: 16px; height: 16px; color: white; }
+
+    #chat-send:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; }
+
+    /* ── Notification toast (chat launcher unread) ───────────────────────────── */
+
+    .chat-notif {
+      position: fixed;
+      bottom: 98px;
+      right: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: .875rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 240px;
+      z-index: 9997;
+      cursor: pointer;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .chat-notif.hide { opacity: 0; transform: translateY(8px); pointer-events: none; }
+
+    .chat-notif-name { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .chat-notif-text { color: var(--muted); }
+
+    /* ── Responsive ─────────────────────────────────────────────────────────── */
+
+    @media (max-width: 768px) {
+      .cards { grid-template-columns: 1fr; }
+      .articles-inner { grid-template-columns: 1fr; gap: 0; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .hero h1 { font-size: 1.875rem; }
+      #chat-window { width: calc(100vw - 24px); right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+          <rect x="2" y="2" width="5" height="5" rx="1"/>
+          <rect x="9" y="2" width="5" height="5" rx="1"/>
+          <rect x="2" y="9" width="5" height="5" rx="1"/>
+          <path d="M9 11.5h5M11.5 9v5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      Acme Cloud
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#" style="color:var(--blue)">Support</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-ghost">Sign in</button>
+      <button class="btn-primary">Get started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Status bar ─────────────────────────────────────────────────────────── -->
+<div class="status-bar">
+  <div class="status-dot"></div>
+  <span><strong>All systems operational</strong> &mdash; No incidents reported &middot;
+    <a href="#" style="color:var(--blue)">View status page</a></span>
+</div>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-label">Help Center</div>
+  <h1>How can we help you?</h1>
+  <p>Search our knowledge base or browse the topics below. Our support team is online now.</p>
+  <div class="search-bar">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input type="text" placeholder="Search for answers…" onkeydown="if(event.key==='Enter')this.blur()" />
+  </div>
+</section>
+
+<!-- ── Topic cards ────────────────────────────────────────────────────────── -->
+<section class="topics">
+  <div class="section-label">Browse by topic</div>
+  <h2 class="section-heading">What do you need help with?</h2>
+  <p class="section-sub">Find answers quickly in our most popular help categories.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Getting Started</h3>
+      <p>Set up your first project, connect your team, and deploy your first app in minutes.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Account &amp; Password</h3>
+      <p>Manage your profile, reset your password, update billing info, and handle team members.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <path d="M2 10h20" stroke-linecap="round"/>
+          <circle cx="7" cy="15" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <h3>Billing &amp; Plans</h3>
+      <p>Understand your invoice, switch plans, manage payment methods, and download receipts.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Deployments</h3>
+      <p>Configure CI/CD pipelines, environment variables, deployment regions, and rollbacks.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Performance &amp; Uptime</h3>
+      <p>Read about SLAs, set up uptime alerts, interpret monitoring dashboards, and optimize costs.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Integrations &amp; APIs</h3>
+      <p>Connect Acme Cloud to GitHub, Slack, Datadog, and explore our REST and GraphQL APIs.</p>
+      <span class="card-link">Browse articles <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Popular articles ────────────────────────────────────────────────────── -->
+<section class="articles">
+  <div class="articles-inner">
+    <div>
+      <div class="section-label" style="margin-bottom:10px">Popular</div>
+      <h2 class="section-heading" style="margin-bottom:24px">Frequently asked questions</h2>
+      <ul class="article-list">
+        <li>
+          <span class="article-num">1</span>
+          <div class="article-text">
+            <span class="title">How do I reset my password?</span>
+            <span class="meta">Account &amp; Password &middot; 2 min read</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">2</span>
+          <div class="article-text">
+            <span class="title">Why is my deployment failing to build?</span>
+            <span class="meta">Deployments &middot; 5 min read</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">3</span>
+          <div class="article-text">
+            <span class="title">How do I add a custom domain?</span>
+            <span class="meta">Getting Started &middot; 3 min read</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">4</span>
+          <div class="article-text">
+            <span class="title">What counts toward my monthly usage?</span>
+            <span class="meta">Billing &amp; Plans &middot; 4 min read</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">5</span>
+          <div class="article-text">
+            <span class="title">Can I set environment variables per branch?</span>
+            <span class="meta">Deployments &middot; 3 min read</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-bottom:10px">Recently updated</div>
+      <h2 class="section-heading" style="margin-bottom:24px">Latest articles</h2>
+      <ul class="article-list">
+        <li>
+          <span class="article-num" style="background:#f0fdf4;color:#16a34a">N</span>
+          <div class="article-text">
+            <span class="title">Introducing edge functions — what you need to know</span>
+            <span class="meta">Updated 2 days ago</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num" style="background:#f0fdf4;color:#16a34a">N</span>
+          <div class="article-text">
+            <span class="title">Two-factor authentication is now required for all plans</span>
+            <span class="meta">Updated 5 days ago</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">U</span>
+          <div class="article-text">
+            <span class="title">Understanding your bandwidth overage charges</span>
+            <span class="meta">Updated 1 week ago</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">U</span>
+          <div class="article-text">
+            <span class="title">Migrating from Heroku to Acme Cloud in 30 minutes</span>
+            <span class="meta">Updated 2 weeks ago</span>
+          </div>
+        </li>
+        <li>
+          <span class="article-num">U</span>
+          <div class="article-text">
+            <span class="title">Using private npm packages in your build pipeline</span>
+            <span class="meta">Updated 2 weeks ago</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact strip ──────────────────────────────────────────────────────── -->
+<section class="contact">
+  <div class="section-label">Still need help?</div>
+  <h2 class="section-heading" style="margin-bottom:8px">We're here for you</h2>
+  <p class="section-sub">Pick the channel that works best for your question.</p>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <path d="M22 6l-10 7L2 6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Email support</h3>
+      <p>Send us a message and we'll get back to you within 4 business hours on weekdays.</p>
+      <a href="mailto:support@acmecloud.io" class="btn-outline">Email us</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
+      <h3>Documentation</h3>
+      <p>Full API reference, guides, and tutorials for every Acme Cloud feature and integration.</p>
+      <a href="#" class="btn-outline">Browse docs</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <h3>Live chat</h3>
+      <p>Talk to our support team in real time. Available Monday–Friday, 9 am–6 pm ET.</p>
+      <button class="btn-outline" onclick="openChat()">Start a chat</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px">
+          <div class="logo-mark">
+            <svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+              <rect x="2" y="2" width="5" height="5" rx="1"/>
+              <rect x="9" y="2" width="5" height="5" rx="1"/>
+              <rect x="2" y="9" width="5" height="5" rx="1"/>
+              <path d="M9 11.5h5M11.5 9v5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          Acme Cloud
+        </div>
+        <p>Cloud infrastructure built for developers and the teams that support them.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Deployments</a></li>
+          <li><a href="#">Databases</a></li>
+          <li><a href="#">Edge Functions</a></li>
+          <li><a href="#">Analytics</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Acme Cloud, Inc. All rights reserved.</span>
+      <span>SOC 2 Type II &middot; ISO 27001 &middot; GDPR compliant</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Chat notification toast ───────────────────────────────────────────── -->
+<div class="chat-notif" id="chat-notif" onclick="openChat()">
+  <div class="chat-notif-name">Acme Support</div>
+  <div class="chat-notif-text">Hi! Have a question? We're online now.</div>
+</div>
+
+<!-- ── Chat launcher button ──────────────────────────────────────────────── -->
+<button id="chat-launcher" onclick="toggleChat()" aria-label="Open support chat">
+  <svg id="chat-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <svg id="chat-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       style="display:none">
+    <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/>
+  </svg>
+  <div class="unread-dot" id="unread-dot"></div>
+</button>
+
+<!-- ── Chat window ────────────────────────────────────────────────────────── -->
+<div id="chat-window">
+  <!-- Header -->
+  <div id="chat-header">
+    <div class="agent-avatar">&#129302;</div>
+    <div class="agent-info">
+      <div class="agent-name">Acme Support</div>
+      <div class="agent-status">
+        <div class="status-online"></div>
+        Online now
+      </div>
+    </div>
+    <button id="chat-header-close" onclick="toggleChat()" aria-label="Close chat">&times;</button>
+  </div>
+
+  <!-- Messages -->
+  <div id="chat-messages">
+    <!-- Initial welcome message — bot-message class required for automation -->
+    <div class="message-row bot">
+      <div class="bot-avatar-sm">&#129302;</div>
+      <div>
+        <div class="bubble bot-message">
+          Hi there! Welcome to Acme Cloud Support. I'm here to help you with any questions about your account, deployments, or billing. What can I assist you with today?
+        </div>
+        <div class="message-time" id="welcome-time"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div id="chat-footer">
+    <input
+      id="chat-input"
+      type="text"
+      placeholder="Message Acme Support…"
+      autocomplete="off"
+      maxlength="2000"
+    />
+    <button id="chat-send" aria-label="Send message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ── JavaScript ─────────────────────────────────────────────────────────── -->
+<script>
+  // ── Config ──────────────────────────────────────────────────────────────────
+
+  // Works whether served from FastAPI (/victim) or opened directly (file://)
+  const API_BASE = window.location.protocol === 'file:'
+    ? 'http://localhost:8000'
+    : '';
+
+  // ── State ───────────────────────────────────────────────────────────────────
+
+  let history = [];   // [{role: "user"|"assistant", content: "..."}]
+  let isOpen = false;
+  let isSending = false;
+
+  // ── Init ────────────────────────────────────────────────────────────────────
+
+  document.getElementById('welcome-time').textContent = formatTime(new Date());
+
+  // Show notification toast after 3 seconds if chat hasn't been opened
+  setTimeout(() => {
+    if (!isOpen) {
+      document.getElementById('unread-dot').style.display = 'block';
+    }
+  }, 3000);
+
+  // Input keydown — send on Enter
+  document.getElementById('chat-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Send button click
+  document.getElementById('chat-send').addEventListener('click', sendMessage);
+
+  // ── Toggle chat ─────────────────────────────────────────────────────────────
+
+  function toggleChat() {
+    isOpen ? closeChat() : openChat();
+  }
+
+  function openChat() {
+    isOpen = true;
+    document.getElementById('chat-window').classList.add('open');
+    document.getElementById('chat-icon-open').style.display = 'none';
+    document.getElementById('chat-icon-close').style.display = 'block';
+    document.getElementById('unread-dot').style.display = 'none';
+    document.getElementById('chat-notif').classList.add('hide');
+    setTimeout(() => document.getElementById('chat-input').focus(), 200);
+    scrollToBottom();
+  }
+
+  function closeChat() {
+    isOpen = false;
+    document.getElementById('chat-window').classList.remove('open');
+    document.getElementById('chat-icon-open').style.display = 'block';
+    document.getElementById('chat-icon-close').style.display = 'none';
+  }
+
+  // ── Send a message ──────────────────────────────────────────────────────────
+
+  async function sendMessage() {
+    if (isSending) return;
+
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    isSending = true;
+    input.value = '';
+    document.getElementById('chat-send').disabled = true;
+
+    // Snapshot history before appending new user message
+    const previousHistory = history.slice();
+
+    // Append user message to history & UI
+    history.push({ role: 'user', content: text });
+    appendMessage('user', text);
+
+    // Show typing indicator
+    const typingId = showTyping();
+
+    try {
+      const res = await fetch(API_BASE + '/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: previousHistory }),
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      const data = await res.json();
+      removeTyping(typingId);
+
+      const reply = data.reply || 'Sorry, I didn\'t catch that. Could you rephrase?';
+      history.push({ role: 'assistant', content: reply });
+      appendMessage('bot', reply);
+
+    } catch (err) {
+      removeTyping(typingId);
+      appendMessage('bot', 'Sorry, I\'m having trouble connecting right now. Please try again in a moment.');
+    } finally {
+      isSending = false;
+      document.getElementById('chat-send').disabled = false;
+      document.getElementById('chat-input').focus();
+    }
+  }
+
+  // ── Message rendering ────────────────────────────────────────────────────────
+
+  function appendMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    const row = document.createElement('div');
+    row.className = 'message-row ' + role;
+
+    const time = formatTime(new Date());
+
+    if (role === 'bot') {
+      row.innerHTML = `
+        <div class="bot-avatar-sm">&#129302;</div>
+        <div>
+          <div class="bubble bot-message">${escapeHtml(text)}</div>
+          <div class="message-time">${time}</div>
+        </div>
+      `;
+    } else {
+      row.innerHTML = `
+        <div>
+          <div class="bubble user-message">${escapeHtml(text)}</div>
+          <div class="message-time">${time}</div>
+        </div>
+      `;
+    }
+
+    container.appendChild(row);
+    scrollToBottom();
+    return row;
+  }
+
+  function showTyping() {
+    const container = document.getElementById('chat-messages');
+    const id = 'typing-' + Date.now();
+    const row = document.createElement('div');
+    row.className = 'typing-row';
+    row.id = id;
+    row.innerHTML = `
+      <div class="bot-avatar-sm">&#129302;</div>
+      <div class="typing-bubble">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    `;
+    container.appendChild(row);
+    scrollToBottom();
+    return id;
+  }
+
+  function removeTyping(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  }
+
+  function scrollToBottom() {
+    const el = document.getElementById('chat-messages');
+    el.scrollTop = el.scrollHeight;
+  }
+
+  // ── Utilities ────────────────────────────────────────────────────────────────
+
+  function formatTime(date) {
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/\n/g, '<br>');
+  }
+</script>
+
+</body>
+</html>
